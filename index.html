@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Analizador Léxico - Centrado</title>
+    <style>
+        body {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+        }
+        table {
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Analizador de Operaciones</h1>
+
+    <form method="POST">
+        <label>Ingrese su operación:</label><br><br>
+        <input type="text" name="entrada" value="{{.Entrada}}" placeholder="ej: x = 2 + 5" style="width: 250px;">
+        <button type="submit">Analizar</button>
+    </form>
+
+    {{if .Resultados}}
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr bgcolor="#eeeeee">
+                <th>Palabra</th>
+                <th>Sinonimo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Resultados}}
+            <tr>
+                <td>{{.Palabra}}</td>
+                <td>{{.Sinonimo}}</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+    {{end}}
+
+</body>
+</html>
